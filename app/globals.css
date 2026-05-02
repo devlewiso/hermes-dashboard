@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #ffffff;
+  --color-fg: #111113;
+  --color-panel: #f8f9fa;
+  --color-border: rgba(0,0,0,0.06);
+  --color-border-hover: rgba(0,0,0,0.12);
+  --color-accent: #5e6ad2;
+  --color-accent-light: #7170ff;
+  --color-accent-subtle: rgba(94,106,210,0.1);
+  --color-text: #111113;
+  --color-text-sec: #6b6f76;
+  --color-text-muted: #8a8f98;
+  --color-danger: #e5484d;
+  --color-success: #27a644;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+@font-face { font-family:'Geist'; src:url('https://assets.vercel.com/font/GeistSans/GeistSans-Variable.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+body { background:#ffffff; color:#111113; font-family:'Geist',system-ui,sans-serif; font-feature-settings:"cv01","ss03"; -webkit-font-smoothing:antialiased; overscroll-behavior:none; }
+
+.scrollbar-hide::-webkit-scrollbar { display:none; }
+.scrollbar-hide { -ms-overflow-style:none; scrollbar-width:none; }
+
+.input {
+  background:rgba(0,0,0,0.03); border:1px solid rgba(0,0,0,0.08);
+  border-radius:8px; padding:9px 14px; font-size:14px; color:#111113;
+  outline:none; transition:border-color 0.2s,box-shadow 0.2s;
+  width:100%;
 }
+.input:focus { border-color:#5e6ad2; box-shadow:0 0 0 3px rgba(94,106,210,0.1); }
+
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:9px 18px; border-radius:8px; border:none; cursor:pointer;
+  background:#5e6ad2; color:#fff; font-size:14px; font-weight:500;
+  transition:all 0.2s;
+}
+.btn:hover { background:#7170ff; transform:translateY(-1px); }
+.btn:active { transform:translateY(0); }
+.btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:6px; padding:8px 14px;
+  border-radius:8px; background:rgba(0,0,0,0.02); border:1px solid rgba(0,0,0,0.06);
+  color:#6b6f76; font-size:13px; cursor:pointer; transition:all 0.2s;
+}
+.btn-ghost:hover { background:rgba(0,0,0,0.04); color:#111113; }
+
+.card { background:#ffffff; border:1px solid rgba(0,0,0,0.06); border-radius:12px; padding:20px; }
+
+@keyframes pulse-ring {
+  0% { transform:scale(1); opacity:0.6; }
+  100% { transform:scale(1.5); opacity:0; }
+}
+.status-dot { position:relative; width:8px; height:8px; border-radius:50%; }
+.status-dot::after { content:''; position:absolute; inset:-4px; border-radius:50%; border:2px solid currentColor; animation:pulse-ring 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(0,0,0,0.15); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:rgba(0,0,0,0.25); }
